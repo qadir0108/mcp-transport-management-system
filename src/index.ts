@@ -14,4 +14,4 @@ const server = createServer({
 })
 
 await server.connect(new StdioServerTransport())
-process.stderr.write('mcp-business-systems-example running on stdio\n')
+process.stderr.write('mcp-transport-management-system-logistics running on stdio\n')

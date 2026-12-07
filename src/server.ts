@@ -20,7 +20,7 @@ const fail = (message: string): ToolResult => ({ content: [{ type: 'text', text:
 export function createServer(options: ServerOptions): McpServer {
   const companyId = options.companyId ?? 'demo-freight'
   const service = new ShipmentService(buildShipments(), companyId)
-  const server = new McpServer({ name: 'mcp-business-systems-example', version: '1.0.0' })
+  const server = new McpServer({ name: 'mcp-transport-management-system-logistics', version: '1.0.0' })
 
   /** Every call is logged, whatever the outcome. */
   function audited<A extends Record<string, unknown>>(

@@ -1,6 +1,6 @@
-# MCP server example for business systems
+# MCP server for a transport management system (TMS) and logistics: example
 
-A small, working [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that shows how to put an AI assistant in front of a business system **safely**. It exposes a fictional shipment tracker (invented data, in memory) through three read-only tools and one optional, gated write tool.
+A small, working [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that shows how to put an AI assistant in front of a transport management system (TMS) or logistics shipment tracker **safely**. It exposes a fictional shipment tracker (invented data, in memory) through three read-only tools and one optional, gated write tool.
 
 It is a teaching example, not a production system. It contains no real data, no client code and no credentials.
 
@@ -34,8 +34,8 @@ These are the design rules from the guides [What Is an MCP Server?](https://kamr
 Needs Node.js 20 or later.
 
 ```bash
-git clone https://github.com/qadir0108/mcp-business-systems-example.git
-cd mcp-business-systems-example
+git clone https://github.com/qadir0108/mcp-transport-management-system-logistics.git
+cd mcp-transport-management-system-logistics
 npm install
 npm test        # builds and runs the tests
 npm run build
@@ -52,7 +52,7 @@ Settings are environment variables:
 ### Claude Code
 
 ```bash
-claude mcp add shipments-example -- node /full/path/to/mcp-business-systems-example/dist/index.js
+claude mcp add shipments-example -- node /full/path/to/mcp-transport-management-system-logistics/dist/index.js
 ```
 
 ### Claude Desktop
@@ -64,14 +64,14 @@ Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config), the
   "mcpServers": {
     "shipments-example": {
       "command": "node",
-      "args": ["/full/path/to/mcp-business-systems-example/dist/index.js"],
+      "args": ["/full/path/to/mcp-transport-management-system-logistics/dist/index.js"],
       "env": { "AUDIT_LOG": "/full/path/to/audit.log" }
     }
   }
 }
 ```
 
-On Windows use a path such as `C:\Users\you\mcp-business-systems-example\dist\index.js`.
+On Windows use a path such as `C:\Users\you\mcp-transport-management-system-logistics\dist\index.js`.
 
 Then ask: "Which shipments are at risk today?" or "Show me SHP-1004."
 
