@@ -20,7 +20,7 @@ const isError = (res: unknown) => Boolean((res as { isError?: boolean }).isError
 test('lists only the read-only tools by default', async () => {
   const { client } = await connect()
   const { tools } = await client.listTools()
-  assert.deepEqual(tools.map((t) => t.name).sort(), ['get_shipment', 'list_at_risk_shipments', 'search_shipments'])
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['check_dispatch_board', 'explain_shipment_price', 'find_revenue_leakage', 'get_customer_balance', 'get_difot', 'get_shipment', 'investigate_shipment', 'list_at_risk_shipments', 'review_daily_operations', 'search_shipments'])
   for (const t of tools) {
     assert.equal(t.annotations?.readOnlyHint, true, `${t.name} should be marked read-only`)
     assert.ok((t.description ?? '').length > 40, `${t.name} needs a real description`)
@@ -90,4 +90,41 @@ test('write tool is absent unless allowed, and needs confirm=true when allowed',
   const afterSave = JSON.parse(text(await on.client.callTool({ name: 'get_shipment', arguments: { reference: 'SHP-1001' } }))).events.length
   assert.equal(afterSave, before + 1)
   assert.deepEqual(on.log.filter((l) => l.tool === 'add_shipment_note').map((l) => l.outcome), ['preview', 'write'])
+})
+
+test('the logistics views answer the usual operations questions', async () => {
+  const { client } = await connect()
+  const call = async (name: string, args: Record<string, unknown> = {}) => JSON.parse(text(await client.callTool({ name, arguments: args })))
+
+  const review = await call('review_daily_operations')
+  assert.equal(review.shipments, 20)
+  assert.ok(review.difotPct >= 0 && review.difotPct <= 100)
+
+  const board = await call('check_dispatch_board', { limit: 3 })
+  assert.ok(board.dueToday.shipments.length <= 3)
+  assert.ok(board.unassigned.total >= 0)
+
+  const leak = await call('find_revenue_leakage')
+  assert.equal(leak.total, leak.shipments.length)
+  assert.ok(leak.unbilledEur > 0)
+
+  const difot = await call('get_difot')
+  assert.ok(difot.delivered > 0)
+  assert.ok(difot.difotPct <= difot.onTimePct && difot.difotPct <= difot.inFullPct)
+
+  const price = await call('explain_shipment_price', { reference: 'SHP-1001' })
+  assert.equal(Math.round((price.baseEur + price.weightEur + price.fuelSurchargeEur) * 100) / 100, price.totalEur)
+
+  const one = await call('investigate_shipment', { reference: 'SHP-1003' })
+  assert.equal(one.reference, 'SHP-1003')
+  assert.ok(Array.isArray(one.reasons))
+})
+
+test('customer balance asks instead of guessing on an ambiguous or unknown name', async () => {
+  const { client } = await connect()
+  const unknown = await client.callTool({ name: 'get_customer_balance', arguments: { customer: 'Nobody Ltd' } })
+  assert.ok(isError(unknown))
+  const ambiguous = JSON.parse(text(await client.callTool({ name: 'get_customer_balance', arguments: { customer: 'e' } })))
+  assert.equal(ambiguous.ambiguous, true)
+  assert.ok(ambiguous.matches.length > 1)
 })

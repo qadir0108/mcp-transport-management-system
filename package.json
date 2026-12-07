@@ -1,12 +1,12 @@
 {
-  "name": "mcp-transport-management-system-logistics",
+  "name": "mcp-transport-management-system",
   "version": "1.0.0",
   "description": "Example MCP server for a transport management system (TMS) and logistics: read-only shipment tools, limits, audit log and a gated write tool (fictional data).",
   "type": "module",
   "license": "MIT",
   "main": "dist/index.js",
   "bin": {
-    "mcp-transport-management-system-logistics": "dist/index.js"
+    "mcp-transport-management-system": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",
