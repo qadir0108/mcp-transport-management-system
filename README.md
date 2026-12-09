@@ -10,7 +10,7 @@ A small, working [Model Context Protocol](https://modelcontextprotocol.io) (MCP)
 
 It is a teaching example, not a production system. It contains no real data, no client code and no credentials.
 
-**Contents:** [What it demonstrates](#what-it-demonstrates) | [The tools](#the-tools) | [Questions these tools answer](#questions-these-tools-answer) | [Run it](#run-it) | [Using this for a real system](#using-this-for-a-real-system) | [FAQ](#faq) | [About the author and Transynq](#about-the-author-and-transynq) | [Related guides](#related-guides-and-services)
+**Contents:** [What it demonstrates](#what-it-demonstrates) | [The tools](#the-tools) | [Questions these tools answer](#questions-these-tools-answer) | [Run it](#run-it) | [Try it on Glama](#try-it-on-glama) | [Using this for a real system](#using-this-for-a-real-system) | [FAQ](#faq) | [About the author and Transynq](#about-the-author-and-transynq) | [Related guides](#related-guides-and-services)
 
 ## What it demonstrates
 
@@ -110,6 +110,12 @@ To try the write path, add `"ALLOW_WRITES": "true"` to `env`, and ask: "Add a no
 ## Tests
 
 `npm test` runs eight tests through a real MCP client and server connected in memory. They check that only read tools are listed by default and are marked read-only, that paging and the page limit work, that data is scoped to one company, that missing references return an error, that every call (including failures) is audited, that the logistics views return consistent figures (the price parts add up to the total, DIFOT cannot exceed on-time or in-full), that a customer-balance lookup asks instead of guessing when a name is ambiguous, and that the write tool is absent until enabled and changes nothing without `confirm=true`.
+
+## Try it on Glama
+
+[![qadir0108/mcp-transport-management-system MCP server](https://glama.ai/mcp/servers/qadir0108/mcp-transport-management-system/badges/score.svg)](https://glama.ai/mcp/servers/qadir0108/mcp-transport-management-system)
+
+This server has a listing on [Glama](https://glama.ai/mcp/servers/qadir0108/mcp-transport-management-system), where you can browse its tools, check its quality score and test it online with [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Using this for a real system
 
