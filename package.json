@@ -1,5 +1,6 @@
 {
   "name": "mcp-transport-management-system",
+  "mcpName": "io.github.qadir0108/mcp-transport-management-system",
   "version": "1.0.0",
   "description": "Example MCP server for a transport management system (TMS) and logistics: read-only shipment tools, limits, audit log and a gated write tool (fictional data).",
   "author": {
@@ -38,10 +39,20 @@
   "bin": {
     "mcp-transport-management-system": "dist/index.js"
   },
+  "files": [
+    "dist",
+    "!dist/test",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CITATION.cff",
+    "server.json"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "npm run build && node --test \"dist/test/*.test.js\""
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "prepublishOnly": "npm test"
   },
   "engines": {
     "node": ">=20"
@@ -53,5 +64,8 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

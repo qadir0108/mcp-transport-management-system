@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qadir0108/mcp-transport-management-system",
+  "title": "Transport Management System (TMS) example",
+  "description": "Example TMS and logistics MCP server: read-only shipment tools, audit log, gated write tool.",
+  "repository": {
+    "url": "https://github.com/qadir0108/mcp-transport-management-system",
+    "source": "github"
+  },
+  "websiteUrl": "https://kamranqadir.com/consulting/ai-automation/mcp-server-development",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-transport-management-system",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "COMPANY_ID",
+          "description": "Whose fictional data to expose: demo-freight or sample-haulage",
+          "isRequired": false,
+          "default": "demo-freight"
+        },
+        {
+          "name": "ALLOW_WRITES",
+          "description": "Set to true to register the confirm-gated add_shipment_note write tool (off by default)",
+          "isRequired": false
+        },
+        {
+          "name": "AUDIT_LOG",
+          "description": "Optional file path to append the audit log to (it always goes to stderr too)",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
