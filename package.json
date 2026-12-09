@@ -2,6 +2,36 @@
   "name": "mcp-transport-management-system",
   "version": "1.0.0",
   "description": "Example MCP server for a transport management system (TMS) and logistics: read-only shipment tools, limits, audit log and a gated write tool (fictional data).",
+  "author": {
+    "name": "Kamran Qadir",
+    "url": "https://kamranqadir.com"
+  },
+  "homepage": "https://kamranqadir.com/consulting/ai-automation/mcp-server-development",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qadir0108/mcp-transport-management-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qadir0108/mcp-transport-management-system/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "transport-management-system",
+    "tms",
+    "logistics",
+    "freight",
+    "shipment-tracking",
+    "dispatch",
+    "ai-agents",
+    "claude",
+    "claude-code",
+    "cursor",
+    "typescript",
+    "transynq",
+    "kamran-qadir"
+  ],
   "type": "module",
   "license": "MIT",
   "main": "dist/index.js",

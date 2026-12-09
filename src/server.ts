@@ -20,7 +20,12 @@ const fail = (message: string): ToolResult => ({ content: [{ type: 'text', text:
 export function createServer(options: ServerOptions): McpServer {
   const companyId = options.companyId ?? 'demo-freight'
   const service = new ShipmentService(buildShipments(), companyId)
-  const server = new McpServer({ name: 'mcp-transport-management-system', version: '1.0.0' })
+  const server = new McpServer({
+    name: 'mcp-transport-management-system',
+    title: 'Transport management system MCP server (example by Kamran Qadir)',
+    version: '1.0.0',
+    websiteUrl: 'https://kamranqadir.com/consulting/ai-automation/mcp-server-development',
+  })
 
   /** Every call is logged, whatever the outcome. */
   function audited<A extends Record<string, unknown>>(

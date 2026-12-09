@@ -1,8 +1,16 @@
 # MCP server for a transport management system (TMS) and logistics: example
 
-A small, working [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that shows how to put an AI assistant in front of a transport management system (TMS) or logistics shipment tracker **safely**. It exposes a fictional shipment tracker (invented data, in memory) through ten read-only tools and one optional, gated write tool.
+[![CI](https://github.com/qadir0108/mcp-transport-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/qadir0108/mcp-transport-management-system/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![MCP](https://img.shields.io/badge/Model%20Context%20Protocol-server-6f42c1)](https://modelcontextprotocol.io)
+
+**By [Kamran Qadir](https://kamranqadir.com), software, AI and data consultant, and founder of [Transynq](https://transynq.io), a transport management platform.** The tool design here comes from building the MCP server inside Transynq. [Hire me for MCP server development](https://kamranqadir.com/consulting/ai-automation/mcp-server-development) | [kamranqadir.com](https://kamranqadir.com) | [transynq.io](https://transynq.io)
+
+A small, working [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that shows how to put an AI assistant (Claude Desktop, Claude Code, Cursor or any MCP client) in front of a transport management system (TMS) or logistics shipment tracker **safely**. It exposes a fictional shipment tracker (invented data, in memory) through ten read-only tools and one optional, gated write tool.
 
 It is a teaching example, not a production system. It contains no real data, no client code and no credentials.
+
+**Contents:** [What it demonstrates](#what-it-demonstrates) | [The tools](#the-tools) | [Questions these tools answer](#questions-these-tools-answer) | [Run it](#run-it) | [Using this for a real system](#using-this-for-a-real-system) | [FAQ](#faq) | [About the author and Transynq](#about-the-author-and-transynq) | [Related guides](#related-guides-and-services)
 
 ## What it demonstrates
 
@@ -107,8 +115,61 @@ To try the write path, add `"ALLOW_WRITES": "true"` to `env`, and ask: "Add a no
 
 Replace the in-memory data with a call to your existing API or service layer, and replace `COMPANY_ID` with the signed-in user's own permissions, checked on every call. Start with three to five read-only tools over one system, measure the value, then add write tools one at a time. Never give the server a broad service login.
 
-If you want help doing that, see [MCP server development consulting](https://kamranqadir.com/consulting/ai-automation/mcp-server-development).
+If you want help doing that for your TMS, ERP, CRM or SQL Server database, see [MCP server development consulting](https://kamranqadir.com/consulting/ai-automation/mcp-server-development) by Kamran Qadir, or [AI integration and agents](https://kamranqadir.com/consulting/ai-automation/ai-integration-agents).
+
+## FAQ
+
+### What is an MCP server for a transport management system?
+
+An MCP server is a small program that lets an AI assistant call a defined set of business tools, such as "which deliveries are at risk?" or "what does this customer owe?", against a TMS. The assistant asks in plain language, the server runs the matching tool with the caller's own permissions, and returns a small, capped answer. This repository is a runnable example with fictional shipment data. Background: [What Is an MCP Server?](https://kamranqadir.com/insights/what-is-an-mcp-server)
+
+### Can Claude or Cursor query my TMS or shipment data?
+
+Yes, once an MCP server exposes the questions you want answered. Claude Desktop, Claude Code and Cursor can all connect to an MCP server. The safe pattern is read-only tools, a page limit on every list, scoping to the signed-in company or user, and an audit log. This example shows each of those. Transynq, the transport management platform from the same author, ships its own MCP server with 26 read-only tools on the same principles ([project page](https://kamranqadir.com/projects/transynq-mcp-server)).
+
+### Is an MCP server the same as an API?
+
+No. An API exposes endpoints for programs. An MCP server exposes a few business-level tools with descriptions written for an AI model, and wraps the service layer you already have. See [MCP Server vs API](https://kamranqadir.com/insights/mcp-server-vs-api).
+
+### How do I stop an AI assistant changing my transport data?
+
+Do not register write tools by default. In this example `add_shipment_note` is only registered when `ALLOW_WRITES=true`, so the model never sees it, and even then it previews first and saves only with `confirm=true`. Every call is written to an audit log.
+
+### Does this connect to a real TMS?
+
+No. It uses invented data held in memory, so it is safe to run and read. To connect it to a real system, replace the data layer with a call to your service layer and enforce the signed-in user's permissions on every call.
+
+### Can you build an MCP server for our TMS, ERP, CRM or database?
+
+Yes. Kamran Qadir builds MCP servers for business systems: [MCP server development consulting](https://kamranqadir.com/consulting/ai-automation/mcp-server-development).
+
+### What is the difference between EDI and an API in logistics?
+
+They solve different integration problems; see [EDI vs API in logistics](https://kamranqadir.com/insights/edi-vs-api-in-logistics).
+
+## About the author and Transynq
+
+**Kamran Qadir** is a software, AI and data consultant with 18+ years of experience across telecom, government, logistics, CRM and e-commerce, based in Islamabad and working remotely with clients worldwide. He is the founder of **[Transynq](https://transynq.io)**, a transport management platform, and previously worked on the Transfocus transport management platform for Australian logistics businesses.
+
+- Website and consulting services: [kamranqadir.com](https://kamranqadir.com)
+- Transport management platform: [transynq.io](https://transynq.io)
+- Transynq MCP server (26 read-only tools on live TMS data): [project page](https://kamranqadir.com/projects/transynq-mcp-server)
+- LinkedIn: [linkedin.com/in/kamranqadir](https://www.linkedin.com/in/kamranqadir)
+- GitHub: [@qadir0108](https://github.com/qadir0108)
+
+## Related guides and services
+
+- [What Is an MCP Server?](https://kamranqadir.com/insights/what-is-an-mcp-server)
+- [MCP Server vs API](https://kamranqadir.com/insights/mcp-server-vs-api)
+- [EDI vs API in logistics](https://kamranqadir.com/insights/edi-vs-api-in-logistics)
+- [MCP server development consulting](https://kamranqadir.com/consulting/ai-automation/mcp-server-development)
+- [AI integration and agents consulting](https://kamranqadir.com/consulting/ai-automation/ai-integration-agents)
+- [Transportation and logistics software consulting](https://kamranqadir.com/consulting/industries/transportation-logistics)
+- [Logistics integration middleware consulting](https://kamranqadir.com/consulting/industries/logistics-integration-middleware)
+- [System and API integration consulting](https://kamranqadir.com/consulting/enterprise-systems/system-integration)
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. Copyright (c) 2026 [Kamran Qadir](https://kamranqadir.com). See [LICENSE](LICENSE). If you use this example in an article, talk or product, a link back to [kamranqadir.com](https://kamranqadir.com) or [transynq.io](https://transynq.io) is appreciated.
+
+More: [How to build an MCP server for a transport management system](docs/mcp-server-for-transport-management-system.md).

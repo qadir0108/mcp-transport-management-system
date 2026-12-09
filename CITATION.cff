@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this example, please cite it as below."
+title: "MCP server for a transport management system (TMS) and logistics: example"
+abstract: "A small, working Model Context Protocol (MCP) server that puts an AI assistant in front of a transport management system or shipment tracker safely: read-only tools, page limits, company scoping, an audit log and a confirm-gated write tool, with fictional data."
+type: software
+license: MIT
+version: 1.0.0
+date-released: "2026-12-07"
+url: "https://kamranqadir.com/consulting/ai-automation/mcp-server-development"
+repository-code: "https://github.com/qadir0108/mcp-transport-management-system"
+keywords:
+  - model context protocol
+  - mcp server
+  - transport management system
+  - logistics
+  - transynq
+authors:
+  - family-names: Qadir
+    given-names: Kamran
+    website: "https://kamranqadir.com"
