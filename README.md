@@ -3,6 +3,8 @@
 [![CI](https://github.com/qadir0108/mcp-transport-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/qadir0108/mcp-transport-management-system/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/Model%20Context%20Protocol-server-6f42c1)](https://modelcontextprotocol.io)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qadir0108-mcp-transport-management-system-cb7781b4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qadir0108-mcp-transport-management-system-cb7781b4)
+
 
 **By [Kamran Qadir](https://kamranqadir.com), software, AI and data consultant, and founder of [Transynq](https://transynq.io), a transport management platform.** The tool design here comes from building the MCP server inside Transynq. [Hire me for MCP server development](https://kamranqadir.com/consulting/ai-automation/mcp-server-development) | [kamranqadir.com](https://kamranqadir.com) | [transynq.io](https://transynq.io)
 
